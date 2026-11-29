@@ -1,0 +1,27 @@
+{
+  "name": "@local/video-pipeline",
+  "version": "2.21.0",
+  "private": true,
+  "type": "module",
+  "description": "本地视频流水线：PPT 解析、锁定口播稿、本地 TTS、film.json 分镜、HyperFrames 渲染、FFmpeg 合成，全程本地可审计。",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "scripts",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

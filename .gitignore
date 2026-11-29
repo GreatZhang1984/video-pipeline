@@ -1,0 +1,10 @@
+# 运行时产物
+node_modules/
+.cache/
+.tmp/
+*.log
+render/.workbench-server.json
+
+# 集目录运行产物（插件包本身不含集数据）
+*.9x16.mp4
+host-frame.png

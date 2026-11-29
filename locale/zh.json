@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "视频流水线",
+    "description": "本地可审计的培训短视频生产流水线，每集一个文件夹，由 Agent 按环节调用工具执行：video_pipeline_init（建集目录）→ video_pipeline_ppt_parse（LibreOffice + python-pptx 出页面图与大纲）→ video_pipeline_script_lock（锁定 600–900 字口播稿）→ video_pipeline_tts（本地 TTS 合成 voice.wav）→ video_pipeline_avatar（可选，调用你配置的 MuseTalk 命令生成数字人小窗）→ video_pipeline_film（构建并校验分镜事实源 film.json）→ video_pipeline_render（生成 1080×1920 HyperFrames 竖屏工程并渲染无声画面）→ video_pipeline_captions（faster-whisper 字幕对齐）→ video_pipeline_compose（FFmpeg 烧录字幕、BGM ducking、归一化 −14 LUFS，输出 1080×1920 H.264 成片）→ video_pipeline_verify（成片自动核验 + 人工验收归档），另有 video_pipeline_status 查进度、video_pipeline_check 查环境、video_pipeline_evolve 进化机制（每轮复盘失败教训与最佳实践，沉淀到系列根 .evolution/lessons.json 跨集知识库，重复教训自动累计并升级严重度，新集开工时自动透出历史经验）。双轨规则被强制：带字、带数、带清单的画面一律走 PPT 主轨；AI 配图只做封面、转场与无字插图。用法：让 Agent 对某一集目录按环节顺序执行流水线即可。依赖本机 LibreOffice、Python 3（python-pptx / PyMuPDF / faster-whisper）、FFmpeg、Node 22+（npx hyperframes）与自托管 TTS 端点（默认 http://127.0.0.1:9880/v1/audio/speech，OpenAI 兼容格式）；全部环节在本机运行，素材不出内网。可执行文件路径、TTS 端点/模型/音色、数字人命令、字幕样式等均可在本插件配置中修改。停用插件会移除全部流水线工具与提示段落，已生成的文件不受影响。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

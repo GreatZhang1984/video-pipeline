@@ -1,0 +1,46 @@
+{
+  "_meta": {
+    "name": "host-overlay-explainer",
+    "title": "人物出镜 · 浮层卡讲解（三幕）",
+    "description": "对标实拍口播+浮层信息卡风格：人物分段重布局（左→全屏录屏→右）+ 浮层卡组进出场 + screencast 全屏段。占位文案 {{...}} 必须替换后才能通过 build 校验。",
+    "source": "EP90_人物层原型（v2.18 实测验证）",
+    "canvas": "1080x1920 竖屏（横屏需同步调整 overlay 宽度与 hostFx 偏移量）"
+  },
+  "title": "{{系列名·集标题}}",
+  "host": { "video": "host.mp4", "layout": "full" },
+  "chapters": [
+    { "label": "01 · {{章节一}}", "startMs": 0 },
+    { "label": "02 · {{章节二}}", "startMs": 5500 },
+    { "label": "03 · {{章节三}}", "startMs": 9500 }
+  ],
+  "scenes": [
+    {
+      "id": "s01", "kind": "bullet-reveal",
+      "startMs": 0, "endMs": 5500,
+      "hostFx": { "posX": "left", "scale": 1.15 },
+      "overlay": [
+        { "side": "left", "enterAt": 800, "exitAt": 5000, "kicker": "STEP BY STEP", "title": "{{三步……}}", "variant": "steps", "lines": ["{{步骤一}}", "{{步骤二}}", "{{步骤三}}"] },
+        { "side": "right", "enterAt": 1200, "exitAt": 3600, "title": "{{气泡短语}}", "variant": "plain", "lines": ["{{一句话}}"] },
+        { "side": "right", "enterAt": 5400, "kicker": "AFTER", "title": "{{达成后效果}}", "variant": "check", "lines": ["{{勾选一}}", "{{勾选二}}", "{{勾选三}}"] }
+      ],
+      "sfx": [{ "atMs": 1300, "name": "pop" }]
+    },
+    {
+      "id": "s02", "kind": "screencast-full",
+      "startMs": 5500, "endMs": 9500,
+      "params": { "fit": "cover", "dimTop": 0.3 },
+      "overlay": [
+        { "side": "left", "enterAt": 6000, "exitAt": 9000, "title": "{{界面说明}}", "variant": "plain", "lines": ["{{操作要点}}"] }
+      ],
+      "sfx": [{ "atMs": 5600, "name": "whoosh" }]
+    },
+    {
+      "id": "s03", "kind": "bullet-reveal",
+      "startMs": 9500, "endMs": 11900,
+      "hostFx": { "posX": "right", "scale": 1.18 },
+      "overlay": [
+        { "side": "left", "enterAt": 9700, "exitAt": 11600, "kicker": "KEY TAKEAWAY", "title": "{{金句}}", "variant": "plain", "lines": ["{{副句}}"] }
+      ]
+    }
+  ]
+}
