@@ -1,6 +1,6 @@
 {
   "name": "@local/video-pipeline",
-  "version": "2.21.0",
+  "version": "2.23.0",
   "private": true,
   "type": "module",
   "description": "本地视频流水线：PPT 解析、锁定口播稿、本地 TTS、film.json 分镜、HyperFrames 渲染、FFmpeg 合成，全程本地可审计。",

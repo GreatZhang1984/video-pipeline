@@ -1,4 +1,6 @@
 - insert:
     - id: video-pipeline
       name: '@local/video-pipeline'
-      config: {}
+      config:
+        ttsProvider: edge
+        edgeVoice: zh-CN-YunxiNeural

@@ -17,7 +17,7 @@
 | `video_pipeline_captions` | 4 | faster-whisper 按真实音频对齐 captions.srt（先于分镜，appearAt 的时钟来源） |
 | `video_pipeline_film` | 5 | 构建/校验 film.json；params 按 KIND_PARAMS_SCHEMAS 校验；action=resync 按字幕时钟重对齐；build 生成 asset-manifest.json |
 | `video_pipeline_render` | 6 | HyperFrames 工程；step=preview 出低成本预览（draft+联络表）；哈希对账决定再生成 |
-| `video_pipeline_workbench` | 6.5 | **预览工作台**：启动本地回调服务并打开工作台——逐镜预览动效与音轨（preview.mp4 与 voice.wav/BGM 同步）、七轨时间轴、编辑场景/bullets/params/音效事件；**「保存修改并重出预览」一键闭环**（服务端校验覆盖 film.json → 重建工程 → 重出 draft 预览 → 页面自动刷新）；确认后 status confirm → render |
+| `video_pipeline_workbench` | 6.5 | **预览工作台**：启动本地回调服务并打开工作台——逐镜预览动效与音轨（preview.mp4 与 voice.wav/BGM 同步）、七轨时间轴、编辑场景/bullets/params/音效事件；**「保存修改并重出预览」一键闭环**（服务端校验覆盖 film.json → 重建工程 → 重出 draft 预览 → 页面自动刷新）；确认后 status confirm → render（**v2.23 硬门禁：正式渲染前 render/preview.mp4 必须 preview_verified，未确认会被拒绝；每次 film/预览重出后需重新确认**） |
 | `video_pipeline_compose` | 7 | FFmpeg：字幕、BGM ducking、−22 LUFS（取配置）、1080×1920 成片 |
 | `video_pipeline_verify` | 8 | 成片自动核验：ffprobe 事实 + ebur128 实测响度 + 逐镜三点抽帧 + 字幕烧录抽查 |
 | `video_pipeline_motion` | — | **语义动效库**：分析口播稿语义自动推荐 kind/accent；管理/扩展动效库（list/stats/add/update/remove/diagnose/batch_add）；推荐排序带使用效果反馈加权 |
@@ -63,10 +63,13 @@ EP01_集标题/
 ## 环境依赖
 
 - **LibreOffice**（soffice）：PPT → PDF 高保真转换
-- **Python 3.10+** 及包：`python-pptx`、`pymupdf`、`faster-whisper`
-- **FFmpeg / FFprobe**：合成与时长探测
+- **Python 3.10+** 及包：`python-pptx`、`pymupdf`、`faster-whisper`、`edge-tts`（云端配音模式）
+- **FFmpeg / FFmpeg**：合成与时长探测
 - **Node 22+** 与 `npx hyperframes`：代码渲染（`video_pipeline_render`）
-- **自托管 TTS 端点**（OpenAI 兼容 `/v1/audio/speech`）：CosyVoice 3 或 Qwen3-TTS（均为 Apache-2.0，代码与权重皆可商用）。**禁止使用 Edge-TTS 等云端音源处理涉密内容。**
+- **配音提供方**（`ttsProvider` 二选一）：
+  - `edge`（当前默认）：微软 Edge-TTS 云端，默认音色 `zh-CN-YunxiNeural`，效果自然。⚠ **口播内容会上传微软云端——涉密内容必须切回 `openai` 本地端点**
+  - `openai`：自托管 OpenAI 兼容端点（CosyVoice 3 / Qwen3-TTS），素材不出内网
+- **豆包 CLI**（背景图环节）
 
 首次使用前运行 `video_pipeline_check` 体检，缺失项会给出安装提示。
 

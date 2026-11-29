@@ -8,7 +8,7 @@
       "motion-prompts (github.com/maning636/motion-prompts)"
     ],
     "extensible": true,
-    "lastUpdated": "2026-11-28T04:31:47.839Z"
+    "lastUpdated": "2026-11-29T15:32:07.870Z"
   },
   "semanticAtoms": {
     "mask-reveal": {
@@ -1679,40 +1679,40 @@
       "lastUsedAt": "2026-11-27T15:39:10.863Z"
     },
     "stat-proof": {
-      "used": 2,
-      "hit": 0,
+      "used": 7,
+      "hit": 4,
       "miss": 0,
-      "lastUsedAt": "2026-11-28T04:31:47.839Z"
+      "lastUsedAt": "2026-11-29T15:32:07.870Z"
     },
     "quote-lockup": {
-      "used": 4,
-      "hit": 1,
+      "used": 8,
+      "hit": 5,
       "miss": 0,
-      "lastUsedAt": "2026-11-28T04:31:47.839Z"
+      "lastUsedAt": "2026-11-29T15:32:07.870Z"
     },
     "bullet-reveal": {
-      "used": 8,
-      "hit": 4,
+      "used": 13,
+      "hit": 8,
       "miss": 0,
-      "lastUsedAt": "2026-11-28T04:31:47.839Z"
+      "lastUsedAt": "2026-11-29T15:32:07.870Z"
     },
     "cover": {
-      "used": 6,
-      "hit": 4,
+      "used": 10,
+      "hit": 8,
       "miss": 0,
-      "lastUsedAt": "2026-11-28T04:31:47.839Z"
+      "lastUsedAt": "2026-11-29T15:32:07.870Z"
     },
     "versus-card": {
-      "used": 5,
-      "hit": 3,
+      "used": 9,
+      "hit": 7,
       "miss": 0,
-      "lastUsedAt": "2026-11-28T04:31:47.839Z"
+      "lastUsedAt": "2026-11-29T15:32:07.870Z"
     },
     "end": {
-      "used": 6,
-      "hit": 4,
+      "used": 10,
+      "hit": 8,
       "miss": 0,
-      "lastUsedAt": "2026-11-28T04:31:47.839Z"
+      "lastUsedAt": "2026-11-29T15:32:07.870Z"
     },
     "transition": {
       "used": 1,
@@ -1721,28 +1721,28 @@
       "lastUsedAt": "2026-11-28T01:49:41.720Z"
     },
     "blur-text": {
-      "used": 3,
+      "used": 4,
       "hit": 1,
       "miss": 0,
-      "lastUsedAt": "2026-11-28T04:31:47.839Z"
+      "lastUsedAt": "2026-11-29T13:34:14.458Z"
     },
     "checklist": {
+      "used": 7,
+      "hit": 5,
+      "miss": 0,
+      "lastUsedAt": "2026-11-29T15:32:07.870Z"
+    },
+    "term-card": {
+      "used": 7,
+      "hit": 5,
+      "miss": 0,
+      "lastUsedAt": "2026-11-29T15:32:07.870Z"
+    },
+    "focus-card": {
       "used": 3,
       "hit": 1,
       "miss": 0,
-      "lastUsedAt": "2026-11-28T04:31:47.839Z"
-    },
-    "term-card": {
-      "used": 2,
-      "hit": 1,
-      "miss": 0,
-      "lastUsedAt": "2026-11-28T02:35:27.637Z"
-    },
-    "focus-card": {
-      "used": 2,
-      "hit": 1,
-      "miss": 0,
-      "lastUsedAt": "2026-11-28T02:35:27.637Z"
+      "lastUsedAt": "2026-11-29T13:34:14.458Z"
     },
     "punch-pill": {
       "used": 2,
@@ -1751,16 +1751,16 @@
       "lastUsedAt": "2026-11-28T04:31:47.839Z"
     },
     "step-timeline": {
-      "used": 2,
-      "hit": 1,
+      "used": 6,
+      "hit": 5,
       "miss": 0,
-      "lastUsedAt": "2026-11-28T04:31:47.839Z"
+      "lastUsedAt": "2026-11-29T15:32:07.870Z"
     },
     "pin-board": {
-      "used": 2,
-      "hit": 1,
+      "used": 6,
+      "hit": 5,
       "miss": 0,
-      "lastUsedAt": "2026-11-28T04:31:47.839Z"
+      "lastUsedAt": "2026-11-29T15:32:07.870Z"
     },
     "terminal-3d": {
       "used": 1,
@@ -1769,16 +1769,22 @@
       "lastUsedAt": "2026-11-28T04:31:47.839Z"
     },
     "type-shift": {
-      "used": 1,
-      "hit": 0,
+      "used": 5,
+      "hit": 4,
       "miss": 0,
-      "lastUsedAt": "2026-11-28T04:31:47.839Z"
+      "lastUsedAt": "2026-11-29T15:32:07.870Z"
     },
     "focus-dim-spotlight": {
-      "used": 1,
-      "hit": 0,
+      "used": 5,
+      "hit": 4,
       "miss": 0,
-      "lastUsedAt": "2026-11-28T04:31:47.839Z"
+      "lastUsedAt": "2026-11-29T15:32:07.870Z"
+    },
+    "growth-bars": {
+      "used": 4,
+      "hit": 4,
+      "miss": 0,
+      "lastUsedAt": "2026-11-29T15:32:07.870Z"
     }
   }
 }

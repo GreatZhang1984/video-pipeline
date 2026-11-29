@@ -22,7 +22,7 @@ import { fileURLToPath } from 'node:url'
 import { normalizeFilm, lintFilm, parseSrt, writeFilm } from '../lib/film.js'
 import { filmHash } from '../lib/compose-template.js'
 import { generateComposition } from '../lib/compose-template.js'
-import { writeAssetManifest, recordArtifact } from '../lib/integrity.js'
+import { writeAssetManifest, recordArtifact, confirmArtifacts, artifactStages } from '../lib/integrity.js'
 import { exists, ensureDir } from '../lib/episodes.js'
 import { buildWorkbenchHtml, readWorkbenchInputs } from '../lib/workbench.js'
 import { run, splitCommand } from '../lib/proc.js'
@@ -149,6 +149,18 @@ async function main() {
       const route = url.pathname.slice(PREFIX.length) || '/'
       if (route === '/ping') {
         res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify({ ok: true, stage: job.stage }))
+        return
+      }
+      if (route === '/preview-state') {
+        const stages = await artifactStages(dir)
+        const stage = stages['render/preview.mp4']?.stage ?? 'generated'
+        res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify({ ok: true, stage, confirmed: stage === 'preview_verified' }))
+        return
+      }
+      if (route === '/confirm-preview' && req.method === 'POST') {
+        const notes = await confirmArtifacts(dir, [{ key: 'render/preview.mp4', file: 'render/preview.mp4', stage: 'preview_verified' }])
+        log('preview confirmed by user')
+        res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify({ ok: true, stage: 'preview_verified', notes }))
         return
       }
       if (route === '/rebuild') {
