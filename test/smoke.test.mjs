@@ -89,7 +89,7 @@ await test('KIND_LABELS 覆盖全部 kind，KIND_LIST_TEXT 完整', () => {
     assert.ok(KIND_LABELS[kind], `缺少标签: ${kind}`)
     assert.ok(KIND_LIST_TEXT.includes(`(${KIND_LABELS[kind]})`), `清单缺少: ${kind}`)
   }
-  assert.equal(KIND_TYPES.length, 26, `kind 数量应为 26，实际 ${KIND_TYPES.length}`)
+  assert.equal(KIND_TYPES.length, 28, `kind 数量应为 28，实际 ${KIND_TYPES.length}`)
 })
 
 // ---------- v1 兼容链 ----------
